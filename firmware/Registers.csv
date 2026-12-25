@@ -1,0 +1,20 @@
+Hex offset,PLC reference,FC hex,Access,Description,Factory value
+0000-0003,00001-00004,01/05/0F,RW,Y1-Y4 coils. FC05 FF00 on or 0000 off,Off
+0000-0003,10001-10004,02,R,X1-X4 active low inverted to logical bits,-
+0000-0003,40001-40004,03/06/10,RW,Read 0/1. Write hex 0100 on / 0200 off / 0300 toggle / 0400 exclusive on / 0500 pulse 500 ms / 06XX on XX seconds then off (00 off) / 0700 all on / 0800 all off,Off
+0020-0023,40033-40036,03,R,Qualified pulse counts saturate at 65535. RAM only,0
+0040-0043,40065-40068,03/06/10,RW,Last subtraction amount. Each write subtracts with floor zero. RAM only,0
+0060-0063,40097-40100,03/06/10,RW,Minimum active width 0-199 x 10 ms per channel,10
+0080,40129,03/06/10,RW,Y mask 0-15 bit 0 = Y1,0
+0090,40145,03,R,X mask 0-15 bit 0 = X1,-
+00F3,40244,03/06/10,RW,No valid request reboot timeout 0-65535 seconds. Zero disables,0
+00F5,40246,03/06/10,RW,Remote TX interval 0-255 x 200 ms. Zero disables,0
+00F6,40247,03/06/10,RW,1 suppresses replies to writes at 0080,0
+00F8,40249,03/06/10,RW,DI report interval 0-255 seconds. Zero disables,0
+00FA,40251,03/06/10,RW,0 independent / 1 toggle / 2 exclusive / 3 pulse / 4 exclusive pairs 12 and 34 / 5 follow. Other values select 0,0
+00FB,40252,03/06/10,RW,Write 0 alone to restore defaults and restart,0
+00FC,40253,03/06/10,RW,Reply delay 0-25 x 40 ms. Larger values disable. Takes effect next request,0
+00FD,40254,03/06/10,RW,ID 1-247 effective after response,1
+00FE,40255,03/06/10,RW,Baud index 0-7 = 1200/2400/4800/9600/19200/38400/57600/115200 after reset. Higher values alone restore defaults,3
+00FF,40256,03/06/10,RW,Parity after reset 0 none / 1 even / 2 odd,0
+0000-00FF,40001-40256,03,R,All unlisted holding registers return zero. Read 1-125 words per request. Reserved writes rejected,0

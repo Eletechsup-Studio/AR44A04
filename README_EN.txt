@@ -1,7 +1,14 @@
-Eletechsup(RS485 AR44A04) | Arduino examples 0.6.0 | Windows
+Eletechsup(RS485 AR44A04) | Arduino examples 0.6.1 | Windows
 =============================================================
 Use this package with an AR44A04 board running the AR44 bootloader.
-Examples.txt lists all 60 sketches with an editing tip for each one.
+Examples.txt lists all 61 sketches with an editing tip for each one.
+
+KEY / PC0
+Example 61 KeyButton lights the LED while pressed. Requires PC0 GPIO mode.
+On legacy RESET boards a button press still causes hardware reset.
+If an uploader says RESET, power-cycle KEY boards at HELLO instead.
+Holding KEY for five seconds in factory F01 RC6 restores settings and reboots.
+This is not an upload shortcut. Installing a sketch replaces F01.
 
 INSTALL AND OPEN A SKETCH
 1. Install Arduino IDE.
@@ -36,7 +43,7 @@ OTHER COMMON CHANGES
   one-second pulses separated by two-second pauses. X2 stops the sequence.
 - Example 16: initialMask adds the weights 1, 2, 4 and 8. Use 0 for all off.
 - Example 33: nodeId = 7 changes the slave address. Change the master too.
-  Examples 33, 34, 35 and 57 use 9600 8N1. Press RESET once at HELLO when
+  Examples 33, 34, 35 and 57 use 9600 8N1. Power-cycle KEY boards at HELLO when
   replacing one of these four sketches. Other examples default to 115200.
   The slave supports FC01/02 (four bits), FC05 (single coil) and FC03/06
   (one holding register at address 0). Use one master per bus.
@@ -50,7 +57,7 @@ OTHER COMMON CHANGES
 UPLOAD OPTIONS
 Arduino IDE compiles your edits. Upload_COM4.bat writes the supplied default
 BIN to COM4 and replaces the current application. It does not compile edits.
-If HELLO times out, close other serial programs and tap RESET during HELLO.
+If HELLO times out, close other serial programs and power-cycle during HELLO.
 Build.csv lists compiled sizes. All sketches were compiled with Arduino CLI
 1.2.2 and ARM GCC 7-2017q4. Validate timing and I/O on your board before use.
 

@@ -208,11 +208,23 @@ word serialWrite(const unsigned char *data, word size)
 }
 
 static int output(unsigned char p) {return p==0 || p==7 || (p>=16 && p<=18);}
-static int input(unsigned char p) {return p==19 || p==20 || p==21 || p==23;}
+// Leave legacy NRST and alternate SWD configurations untouched.
+static int keyAvailable(void) {
+    return (FLASH->OPTR & (FLASH_OPTR_NRST_MODE | FLASH_OPTR_SWD_MODE)) == FLASH_OPTR_NRST_MODE;
+}
+static int input(unsigned char p) {return p==32 || p==19 || p==20 || p==21 || p==23;}
 void pinMode(unsigned char pin,unsigned char mode)
 {
     if (!output(pin) && !input(pin)) return;
     if (mode==1 && input(pin)) return;
+    if (pin==32) {
+        if (!keyAvailable()) return;
+        RCC->IOPENR |= RCC_IOPENR_GPIOCEN;
+        (void)RCC->IOPENR;
+        GPIOC->MODER &= ~3u;
+        GPIOC->PUPDR = (GPIOC->PUPDR & ~3u) | (mode==2 ? 1u : 0u);
+        return;
+    }
     GPIO_TypeDef *port=pin>=16?GPIOB:GPIOA;
     word shift=2*(pin&15), mask=3u<<shift;
     port->PUPDR=(port->PUPDR&~mask)|((mode==2?1u:0u)<<shift);
@@ -226,6 +238,7 @@ void digitalWrite(unsigned char pin,unsigned char value)
 }
 int digitalRead(unsigned char pin)
 {
+    if (pin==32) return keyAvailable() ? (GPIOC->IDR & 1u) : 1;
     if (!output(pin) && !input(pin)) return 0;
     GPIO_TypeDef *port=pin>=16?GPIOB:GPIOA;
     return (port->IDR>>(pin&15))&1;

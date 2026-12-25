@@ -9,6 +9,7 @@
 #define Y2 17
 #define Y3 16
 #define Y4 0
+#define KEY 32 // PC0, active LOW, input only on KEY boards
 #define LED_BUILTIN 7
 #define HIGH 1
 #define LOW 0

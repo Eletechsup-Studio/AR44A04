@@ -58,3 +58,4 @@
 58 06.Advanced/FirmwareInfo   Return a firmware identification string. Edit versionText to include your product code, for example AR44A04 Pump 1.2.
 59 06.Advanced/HardwareTest   Check the four inputs, relay commands and LED together. Set halfPeriodMs to 1000 to slow the LED heartbeat without changing input scanning.
 60 06.Advanced/AI_Template   Start a custom sketch with a heartbeat and stop override. Set halfPeriodMs to 250. Add new actions before the X4 check to preserve stop priority.
+61 01.Basics/KeyButton   Press KEY to light the onboard LED. Adjust debounceMs to filter contact bounce. Requires PC0 GPIO mode.

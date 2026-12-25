@@ -11,6 +11,28 @@
         {
           "name": "Eletechsup AR44A04",
           "architecture": "arm",
+          "version": "0.6.1",
+          "category": "Contributed",
+          "url": "https://raw.githubusercontent.com/Eletechsup-Studio/AR44A04/main/releases/AR44A04-arm-0.6.1.zip",
+          "archiveFileName": "AR44A04-arm-0.6.1.zip",
+          "checksum": "SHA-256:0a51a2276c10a4c14b91cd3a55efcd174151268462a830655a327c2ef80a0677",
+          "size": "234030",
+          "boards": [
+            {
+              "name": "Eletechsup(RS485 AR44A04)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "arduino",
+              "name": "arm-none-eabi-gcc",
+              "version": "7-2017q4"
+            }
+          ]
+        },
+        {
+          "name": "Eletechsup AR44A04",
+          "architecture": "arm",
           "version": "0.6.0",
           "category": "Contributed",
           "url": "https://raw.githubusercontent.com/Eletechsup-Studio/AR44A04/main/releases/AR44A04-arm-0.6.0.zip",

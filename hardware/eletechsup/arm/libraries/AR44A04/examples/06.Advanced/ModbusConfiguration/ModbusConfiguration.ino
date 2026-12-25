@@ -2,7 +2,7 @@
 // Set the X1 to Y1 pulse duration using Modbus.
 // X1-X4 are active low. The library converts an active input to true. Y1-Y4 energize on
 // HIGH. Disconnect loads for the first test.
-// RS485: 9600 8N1. To replace this sketch, press RESET when the uploader shows HELLO.
+// RS485: 9600 8N1. To replace this sketch, power-cycle a KEY board or tap legacy RESET when the uploader shows HELLO.
 // Flash stores one shared record. Saving a different example replaces the previous
 // record.
 // Customize: Write 5000 for five seconds. Set defaultMs for unsaved boards. Saved

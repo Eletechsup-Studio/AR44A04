@@ -1,7 +1,7 @@
 # Eletechsup AR44A04
 
 Arduino support for the AR44A04 four-input, four-relay RS485 controller.
-This repository contains the board core, 60 editable sketches, and source for the Windows uploader.
+This repository contains the board core, 61 editable sketches, and source for the Windows uploader.
 
 ## Install with Boards Manager
 
@@ -10,7 +10,7 @@ This repository contains the board core, 60 editable sketches, and source for th
 
    https://raw.githubusercontent.com/Eletechsup-Studio/AR44A04/main/package_eletechsup_index.json
 
-3. In Boards Manager search for **Eletechsup AR44A04** and install 0.6.0.
+3. In Boards Manager search for **Eletechsup AR44A04** and install 0.6.1.
 4. Select **Eletechsup(RS485 AR44A04)** and your USB-to-RS485 serial port.
 
 ## First upload
@@ -20,16 +20,23 @@ Open File > Examples > AR44A04 > 01.Basics > Blink. Close Serial Monitor and cli
 The LED should change every half second. Change halfPeriodMs to 250 and upload again to double the blink rate.
 
 Windows x64 uses the included executable. Other desktop platforms require Python 3.
-If the uploader waits at HELLO, briefly press RESET. The bootloader uses 115200 8N1.
-Examples 33, 34, 35 and 57 run at 9600 and require this manual reset to switch sketches.
+The bootloader uses 115200 8N1. If HELLO waits or the tool says "press RESET", power-cycle a KEY board during HELLO. Only tap RESET on legacy boards. Examples 33, 34, 35 and 57 run at 9600.
+
+## KEY on PC0
+
+Open [61 KeyButton](hardware/eletechsup/arm/libraries/AR44A04/examples/01.Basics/KeyButton/KeyButton.ino). Use `pinMode(KEY, INPUT_PULLUP)` and `digitalRead(KEY) == LOW`. The example lights the LED while pressed and never changes settings.
+
+Requires PC0 configured as GPIO by the board manufacturer. The Arduino package does not change option bytes. On an old board PC0 may still be hardware RESET, even after a sketch update.
+
+[Factory F01 RC6](firmware/AR44A04_F01) is separate from the 61 examples. Release KEY after startup, then hold it continuously for five seconds to restore the default F01 settings and reboot (ID 1, 9600 8N1). This releases the relays. It cannot reinstall a sketch you replaced. Do not hold KEY to upload.
 
 ## Choose an example
 
-- [Browse all 60 sketches](hardware/eletechsup/arm/libraries/AR44A04/examples)
+- [Browse all 61 sketches](hardware/eletechsup/arm/libraries/AR44A04/examples)
 - [Example list and suggested parameter edits](Examples.txt)
 - [Manual installation and customization](README_EN.txt)
 - [Compiled sizes](Build.csv)
-- [Download the offline package with prebuilt firmware](https://github.com/Eletechsup-Studio/AR44A04/raw/main/releases/AR44A04_Arduino_V0.6.0_EN.zip)
+- [Download the offline package with prebuilt firmware](https://github.com/Eletechsup-Studio/AR44A04/raw/main/releases/AR44A04_Arduino_V0.6.1_EN.zip)
 
 ## Hardware conventions
 
