@@ -2,13 +2,15 @@
 extern "C" int keyInit(void);
 extern "C" int keyReleased(void);
 extern "C" void rebootBoard(void);
-static bool keyEnabled, keyResetPending;
+static bool keyEnabled, keyResetPending, keyDark, restoreFault;
+static byte ledSteps;
+void change(byte mask, byte state, unsigned duration);
 // Require a stable release after boot. Holding through reset cannot loop.
 // Any observed release cancels a press. Reject long gaps in sampling.
 static void serviceKey() {
   static bool armed, pressing;
   static unsigned releasedAt, pressedAt, lastSample;
-  if (!keyEnabled) return;
+  if (!keyEnabled || keyResetPending) return;
   unsigned now = millis();
   if (now - lastSample > 50) {
     armed = pressing = false;
@@ -16,14 +18,25 @@ static void serviceKey() {
   }
   lastSample = now;
   if (keyReleased()) {
+    if (keyDark && !keyResetPending) {
+      keyDark = false;
+      digitalWrite(LED_BUILTIN, LOW);
+    }
     pressing = false;
     if (now - releasedAt >= 30) armed = true;
   } else {
     releasedAt = now;
     if (!armed) return;
-    if (!pressing) { pressedAt = now; pressing = true; }
+    if (!pressing) {
+      pressedAt = now;
+      pressing = keyDark = true;
+      ledSteps = 0; // KEY overrides startup and Modbus flashes.
+      digitalWrite(LED_BUILTIN, HIGH);
+    }
     if (now - pressedAt >= KEY_HOLD_MS) {
       keyResetPending = true;
+      change(15, 0, 0); // Drop all outputs even during a long UART response.
+      digitalWrite(LED_BUILTIN, LOW);
       armed = pressing = false;
     }
   }
@@ -33,8 +46,9 @@ static void serviceKey() {
 // PA7 is active low. Start with a dark interval so activity is visible
 // even when the idle LED is already lit. Never block the RTU polling loop.
 static unsigned ledEdge;
-static byte ledSteps;
+
 static void signalActivity(byte count) {
+  if (keyDark || keyResetPending || restoreFault) return;
   // During rapid polling keep the current phase, then finish the configured sequence.
   // Restarting the timer on every packet would freeze the LED.
   if (!ledSteps) {
@@ -47,6 +61,8 @@ static void signalActivity(byte count) {
   }
 }
 static void serviceLed() {
+  if (keyDark || keyResetPending) return;
+  if (restoreFault) { digitalWrite(LED_BUILTIN, (millis() / 100u) & 1u); return; }
   if (ledSteps && millis() - ledEdge >= LED_STEP_MS) {
     ledEdge = millis();
     --ledSteps;
@@ -160,23 +176,24 @@ void serviceIO() {
 // A failed Flash write leaves the board running and requires a new press.
 static void applyKeyReset() {
   if (!keyResetPending) return;
-  keyResetPending = false;
+  keyResetPending = keyDark = false;
   Reg factory[20];
   defaults(factory);
   for (unsigned i = 0; i < 20; ++i) {
     if (cfg[i] == factory[i]) continue;
     if (!saveSettings(factory)) {
-      signalActivity(10);
+      restoreFault = true; // Keep relays off until retry or power cycle.
       return;
     }
     break;
   }
+  delay(300); // Make the success indication visible before reboot.
   rebootBoard();
 }
 extern "C" void serviceDuringTx(void) {
   serviceKey();
   serviceLed();
-  serviceIO();
+  if (!keyResetPending) serviceIO();
 }
 constexpr unsigned MAX_READ = 125;
 byte rx[64], tx[5 + 2 * MAX_READ];

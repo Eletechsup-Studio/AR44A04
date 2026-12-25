@@ -20,7 +20,7 @@ Open File > Examples > AR44A04 > 01.Basics > Blink. Close Serial Monitor and cli
 The LED should change every half second. Change halfPeriodMs to 250 and upload again to double the blink rate.
 
 Windows x64 uses the included executable. Other desktop platforms require Python 3.
-The bootloader uses 115200 8N1. If HELLO waits or the tool says "press RESET", power-cycle a KEY board during HELLO. Only tap RESET on legacy boards. Examples 33, 34, 35 and 57 run at 9600.
+With Boot 0.4, hold KEY while powering on for 0.5 seconds. Release when the LED lights, then upload. On older firmware, power-cycle at HELLO or tap legacy RESET.
 
 ## KEY on PC0
 
@@ -28,7 +28,7 @@ Open [61 KeyButton](hardware/eletechsup/arm/libraries/AR44A04/examples/01.Basics
 
 Requires PC0 configured as GPIO by the board manufacturer. The Arduino package does not change option bytes. On an old board PC0 may still be hardware RESET, even after a sketch update.
 
-[Factory F01 RC6](firmware/AR44A04_F01) is separate from the 61 examples. Release KEY after startup, then hold it continuously for five seconds to restore the default F01 settings and reboot (ID 1, 9600 8N1). This releases the relays. It cannot reinstall a sketch you replaced. Do not hold KEY to upload.
+[Factory F01 RC8](firmware/AR44A04_F01) is separate from the 61 examples. Release KEY after startup, then hold it continuously for five seconds to restore the default F01 settings and reboot (ID 1, 9600 8N1). This releases the relays. It cannot reinstall a sketch you replaced. Holding KEY while F01 runs restores settings. During the hold the LED goes dark. At five seconds it lights, all relays turn off and defaults are saved before restart.
 
 ## Choose an example
 

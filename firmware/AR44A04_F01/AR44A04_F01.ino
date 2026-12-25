@@ -1,5 +1,5 @@
 // Eletechsup(RS485 AR44A04) - Modbus RTU factory application
-// Select the AR44A04 board in Core 0.6.1. Upload with loads disconnected.
+// Select Eletechsup(RS485 AR44A04). Disconnect relay loads before upload.
 // To change defaults edit these constants, upload, then restore defaults via
 // FF 06 00 FB 00 00 ED E5 at the CURRENT line settings (one board only).
 // Existing Flash settings take precedence until restored.
@@ -45,6 +45,7 @@ void setup() {
 void loop() {
   serviceKey();
   applyKeyReset();
+  if (restoreFault) { serviceLed(); return; }
   serviceIO();
   pollBus();
   serviceLed();
