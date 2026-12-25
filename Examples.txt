@@ -1,0 +1,60 @@
+01 01.Basics/Blink   Blink the onboard LED. No input wiring is needed. Set halfPeriodMs to 250 for two full flashes per second.
+02 01.Basics/RelayControl   Drive Y1 while X1 is active. Change sourcePin to X2 and targetPin to Y3 to control Y3 from X2.
+03 01.Basics/RelaySequence   Press X1 to start rotating through Y1 to Y4. Hold X2 to stop. Set stepMs to 5000 for five seconds per relay.
+04 01.Basics/DigitalInput   Read X1 to X4 as a decimal number over RS485. Set reportMs to 2000 to print every two seconds.
+05 01.Basics/InputFollow   Make Y1 to Y4 follow X1 to X4 independently. Set enabledMask to 3 to allow only Y1 and Y2. Use 15 for all four.
+06 01.Basics/InputReverse   Invert X1 on Y1 after startup. Set startupMs to 1000 for a one-second guard. Keep it longer than debounceMs.
+07 01.Basics/InputDebounce   Report stable X1 transitions over RS485. Increase debounceMs from 20 to 50 for a noisy switch. Shorter pulses can be missed.
+08 01.Basics/NonBlocking   Run a heartbeat while four outputs follow their inputs. Change halfPeriodMs to 1000 for a two-second LED cycle.
+09 02.SwitchControl/ToggleRelay   Toggle each relay with its matching push button. Set debounceMs to 40 if a single physical press causes two changes.
+10 02.SwitchControl/StartStop   Latch Y1 with X1 and stop it with X2. Set startPin to X3 and stopPin to X4 to move both controls.
+11 02.SwitchControl/MasterControl   Use X1 and X2 for individual control, X3 for all on and X4 for all off. Set allOnPin to X4 and allOffPin to X3 to swap the group buttons.
+12 02.SwitchControl/RelayInterlock   Select one output using the corresponding input. Use debounceMs = 40 for mechanical buttons. This software selector provides no physical interlock.
+13 02.SwitchControl/ShortLongPress   Use one button for two actions. Set longPressMs to 2000 for a two-second hold.
+14 02.SwitchControl/DoubleClick   Distinguish a single press from a double press on X1. Set windowMs to 500 for slower double clicks. Single clicks then take longer to resolve.
+15 02.SwitchControl/MultiInputLogic   Compare X1 and X2 using three logic functions. Set firstPin to X3 and secondPin to X4 to change the input pair.
+16 02.SwitchControl/PowerOnState   Choose the startup relay pattern, then toggle with X1 to X4. Set initialMask to 5 for Y1 and Y3. Use 0 for all off. Range 0 to 15.
+17 03.Timers/OnDelay   Delay Y1 until X1 has stayed active continuously. Change duration from 3000 to 10000 for a ten-second delay.
+18 03.Timers/OffDelay   Hold Y1 on after X1 releases. Set duration to 5000 to keep Y1 on for five seconds after release.
+19 03.Timers/PulseTimer   Generate one fixed pulse on Y1 per accepted X1 press. Set duration to 1500 for a 1.5-second pulse.
+20 03.Timers/CycleTimer   Cycle Y1 automatically at power-up. X2 stops and X1 restarts. Set onMs to 5000 and offMs to 10000 for five seconds on and ten off.
+21 03.Timers/RepeatTimer   Run a fixed number of Y1 pulses after pressing X1. Set cycles to 3, onMs to 1000 and offMs to 2000 for three one-second pulses. Zero repeats forever.
+22 03.Timers/RetriggerTimer   Extend a Y1 pulse on every new X1 press. Set duration to 8000 for eight seconds from the most recent press.
+23 03.Timers/PowerOnDelay   Energize Y1 once the startup delay expires. Set duration to 30000 for a 30-second startup delay.
+24 03.Timers/SequentialTimer   Start four outputs in order using X1. X2 stops all. Set stepMs to 5000 for starts at 0, 5, 10 and 15 seconds.
+25 03.Timers/IndependentTimers   Use four independent retriggerable pulse timers. Edit ms in channel order. Use {1000, 5000, 3000, 4000} to change only Y2 to five seconds.
+26 03.Timers/StaircaseTimer   Use any of four buttons to start a lighting interval on Y1. Set duration to 120000UL for two minutes.
+27 04.RS485/RS485Send   Send the board name periodically over RS485. Change reportMs to 5000 for one line every five seconds.
+28 04.RS485/RS485Receive   Control the onboard LED with ASCII digits. Set onChar to 'H' and offChar to 'L' for letter commands.
+29 04.RS485/RS485Echo   Echo a short binary message after a quiet interval. Set quietMs to 10 for senders with longer gaps between bytes.
+30 04.RS485/ASCIIControl   Control four relays with ASCII letters. Set clearChar to '!' to change the all-off command.
+31 04.RS485/HEXControl   Set all four outputs with a three-byte binary message. Set gapMs to 100 for a longer inter-byte timeout. Masks must be 00 through 0F.
+32 04.RS485/InputReport   Report input changes as a decimal bitmap. Set debounceMs to 50 to reject short input changes.
+33 04.RS485/ModbusRTUSlave   Serve four coils and four discrete inputs on one RS485 node. Set nodeId to 7 and address the node as 7 in the master. Valid IDs are 1 to 247.
+34 04.RS485/ModbusRTUMaster   Poll four remote inputs and light the LED if any are active. Match nodeId to the slave. Try pollMs = 500 and timeoutMs = 2500.
+35 04.RS485/RemoteIO   Mirror a remote board's inputs on the local outputs. Set nodeId to the remote address. Keep timeoutMs several times longer than pollMs.
+36 04.RS485/CommunicationTimeout   Keep Y1 on while the controller sends a heartbeat. Set duration to 5000 for a five-second loss-of-communication threshold.
+37 05.Applications/MotorForwardReverse   Simulate forward and reverse with Y1 and Y2. Set deadMs to 2000 for a two-second pause after stopping. Keep count at 1.
+38 05.Applications/DualMotorControl   Simulate two independent direction pairs. Set deadMs to 2000 for both pairs. Keep count at 2.
+39 05.Applications/WaterLevelControl   Simulate tank filling with Y1. Set maxRunMs to 30000 for a 30-second maximum. A new X1 edge is needed to restart.
+40 05.Applications/DrainageControl   Simulate draining with Y1. Set maxRunMs to 90000UL for a 90-second maximum.
+41 05.Applications/AlternatePump   Alternate Y1 and Y2 on successive X1 requests. Set transferMs to 3000 for a three-second start and transfer delay.
+42 05.Applications/IrrigationControl   Run four irrigation zones in order. Set zoneMs to 60000UL for one minute per zone.
+43 05.Applications/VentilationControl   Simulate three cumulative ventilation stages. Increase debounceMs to 100 for slow contacts. A longer filter also delays X4.
+44 05.Applications/AlarmController   Latch each input alarm on its corresponding relay. Set resetChar to 'C' to use C as the reset command.
+45 05.Applications/AccessControl   Simulate a timed door release on Y1. Set duration to 5000 for a five-second pulse.
+46 05.Applications/ConveyorControl   Simulate a conveyor startup from Y4 back to Y1. Set stepMs to 5000 for five seconds between stages.
+47 05.Applications/PulseCounter   Count slow pulses on X1 and latch Y1 at the target. Set targetCount to 25 for 25 pulses. Use 1 to 255 with the byte counter.
+48 05.Applications/BatchCounter   Pulse Y1 at each completed batch of X1 presses. Set batchSize to 10 and pulseMs to 2000 for two seconds every ten counts. Use 1 to 255.
+49 05.Applications/TrafficLight   Demonstrate a repeating red, green and yellow sequence. Change ms to {8000, 6000, 2000} for 8 seconds red, 6 green and 2 yellow.
+50 05.Applications/FaultLatch   Latch X1 to X3 faults and drive Y4 as a summary. Set debounceMs to 30 for a longer stable-input requirement.
+51 06.Advanced/ParameterSave   Choose a pulse length and save it in Flash. Set defaultSeconds to 4 for a blank board. A saved value takes priority. Use example 53 to reset it.
+52 06.Advanced/RelayMemory   Restore the last saved relay bitmap at startup. Set saveMs to 10000 to wait ten seconds. Allow this interval before removing power.
+53 06.Advanced/FactoryReset   Reset the saved pulse length used by example 51. Set resetSeconds to 3 to restore three seconds. Keep it between 1 and 10.
+54 06.Advanced/Watchdog   Exercise the independent watchdog. Set halfPeriodMs to 250 for a faster heartbeat. The watchdog timeout is set separately in storage.c.
+55 06.Advanced/MultiTask   Run a heartbeat, a toggle switch and a pulse concurrently. Set pulseMs to 5000 and halfPeriodMs to 250 to change the two timers independently.
+56 06.Advanced/StateMachine   Run a three-stage state machine after X1. Set ms to {0, 3000, 10000, 5000}. Index 0 represents idle.
+57 06.Advanced/ModbusConfiguration   Set the X1 to Y1 pulse duration using Modbus. Write 5000 for five seconds. Set defaultMs for unsaved boards. Saved settings override the default.
+58 06.Advanced/FirmwareInfo   Return a firmware identification string. Edit versionText to include your product code, for example AR44A04 Pump 1.2.
+59 06.Advanced/HardwareTest   Check the four inputs, relay commands and LED together. Set halfPeriodMs to 1000 to slow the LED heartbeat without changing input scanning.
+60 06.Advanced/AI_Template   Start a custom sketch with a heartbeat and stop override. Set halfPeriodMs to 250. Add new actions before the X4 check to preserve stop priority.

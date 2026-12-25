@@ -29,7 +29,7 @@ Examples 33, 34, 35 and 57 run at 9600 and require this manual reset to switch s
 - [Example list and suggested parameter edits](Examples.txt)
 - [Manual installation and customization](README_EN.txt)
 - [Compiled sizes](Build.csv)
-- [Download the offline package with prebuilt firmware](https://github.com/Eletechsup-Studio/AR44A04/releases/download/v0.6.0/AR44A04_Arduino_V0.6.0_EN.zip)
+- [Download the offline package with prebuilt firmware](https://github.com/Eletechsup-Studio/AR44A04/raw/main/releases/AR44A04_Arduino_V0.6.0_EN.zip)
 
 ## Hardware conventions
 

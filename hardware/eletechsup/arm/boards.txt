@@ -1,0 +1,13 @@
+ar44.name=Eletechsup(RS485 AR44A04)
+ar44.build.board=AR44A04
+ar44.build.core=ar44
+ar44.build.mcu=cortex-m0plus
+ar44.build.f_cpu=24000000L
+ar44.upload.maximum_size=19456
+ar44.upload.maximum_data_size=2872
+ar44.upload.tool=ar44up
+ar44.upload.tool.default=ar44up
+ar44.upload.protocol=serial
+ar44.upload.disable_flushing=true
+ar44.upload.use_1200bps_touch=false
+ar44.upload.wait_for_upload_port=false

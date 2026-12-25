@@ -1,0 +1,25 @@
+name=AR44A04 RS485
+version=0.6.0
+compiler.path={runtime.tools.arm-none-eabi-gcc-7-2017q4.path}/bin/
+compiler.c.cmd=arm-none-eabi-gcc
+compiler.cpp.cmd=arm-none-eabi-g++
+compiler.flags=-mcpu={build.mcu} -mthumb -Os -ffunction-sections -fdata-sections -ffreestanding -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DARDUINO_ARCH_ARM -DPY32F002Bx5
+compiler.cpp.flags={compiler.flags} -std=gnu++11 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit
+compiler.c.flags={compiler.flags} -std=gnu11
+recipe.c.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.c.flags} -c -MMD {includes} "{source_file}" -o "{object_file}"
+recipe.cpp.o.pattern="{compiler.path}{compiler.cpp.cmd}" {compiler.cpp.flags} -c -MMD {includes} "{source_file}" -o "{object_file}"
+recipe.S.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.flags} -c {includes} "{source_file}" -o "{object_file}"
+recipe.ar.pattern="{compiler.path}arm-none-eabi-ar" rcs "{archive_file_path}" "{object_file}"
+recipe.c.combine.pattern="{compiler.path}arm-none-eabi-gcc" -mcpu={build.mcu} -mthumb -nostdlib -Wl,--gc-sections -Wl,-u,Reset_Handler "-T{build.core.path}/app.ld" -o "{build.path}/{build.project_name}.elf" {object_files} "{archive_file_path}" -Wl,--start-group -lm -lc -lgcc -Wl,--end-group
+recipe.objcopy.bin.pattern="{compiler.path}arm-none-eabi-objcopy" -O binary "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.bin"
+recipe.output.tmp_file={build.project_name}.bin
+recipe.output.save_file={build.project_name}.{build.board}.bin
+recipe.size.pattern="{compiler.path}arm-none-eabi-size" -A "{build.path}/{build.project_name}.elf"
+recipe.size.regex=^(?:\.text|\.ARM\.exidx|\.data)\s+([0-9]+).*
+recipe.size.regex.data=^(?:\.data|\.bss)\s+([0-9]+).*
+tools.ar44up.cmd=python3
+tools.ar44up.cmd.windows=py
+tools.ar44up.args=
+tools.ar44up.args.windows=-3
+tools.ar44up.upload.pattern="{cmd}" {args} "{runtime.platform.path}/tools/upload.py" "{serial.port}" "{build.path}/{build.project_name}.bin"
+tools.ar44up.upload.pattern.windows="{runtime.platform.path}/tools/ar44upload.exe" "{serial.port}" "{build.path}/{build.project_name}.bin"
