@@ -134,16 +134,32 @@ static void release_bytes(void)
         enqueue(((unsigned char*)&packet)[i]);
     used=0;
 }
+// Observe a reserved 16-byte wake sequence without delaying application RX.
+// The last four bytes are the little-endian CRC32 of the first twelve.
+// This is a single-board maintenance protocol, not authentication.
+static const unsigned char wakeToken[] = {0xf9,0x41,0x52,0x34,0x34,0x57,0x41,0x4b,0x45,0x7,0x55,0xaa,0x2c,0x74,0x93,0x2f};
+static unsigned wakePos, wakeLast;
 void USART1_IRQHandler(void)
 {
     word sr=U->SR;
-    if (sr & (USART_SR_FE|USART_SR_NE|USART_SR_ORE)) {
+    if (sr & (USART_SR_FE|USART_SR_NE|USART_SR_ORE|USART_SR_PE)) {
         (void)U->DR;
+        wakePos=0;
         release_bytes();
         return;
     }
     if (!(sr & USART_SR_RXNE)) return;
     unsigned char ch=U->DR;
+    if (ticks-wakeLast>30) wakePos=0;
+    wakeLast=ticks;
+    if (ch==wakeToken[wakePos]) {
+        if (++wakePos==sizeof wakeToken) {
+            wakePos=0;
+            REQUEST=MAGIC;
+            __DSB();
+            NVIC_SystemReset();
+        }
+    } else wakePos=(ch==wakeToken[0]);
     if (baud != 115200) { enqueue(ch); return; }
     if (ticks-last>30) release_bytes();
     last=ticks;
@@ -185,7 +201,7 @@ void serialBegin(word rate)
     NVIC_DisableIRQ(USART1_IRQn);
     U->CR1=0;
     baud=rate;
-    head=tail=used=0;
+    head=tail=used=wakePos=0;
     U->BRR=(24000000u+rate/2)/rate;
     U->CR1=RX|USART_CR1_RXNEIE;
     NVIC_EnableIRQ(USART1_IRQn);

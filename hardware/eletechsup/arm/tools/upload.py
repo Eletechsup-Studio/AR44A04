@@ -33,15 +33,38 @@ def check(data):
 
 def upload(port, data, log=print, progress=lambda n:None):
     check(data)
-    log('HELLO · Waiting for bootloader. Press RESET if needed.')
-    for _ in range(40):
+    log('Connecting to AR44A04 (one isolated board only)...')
+    wake = bytes.fromhex("f94152343457414b450755aa2c74932f")
+    def hello():
         try:
-            if exchange(port,1)==0:
-                break
+            return exchange(port,1)==0
         except TimeoutError:
-            continue
-    else:
-        raise TimeoutError('HELLO timeout. Check the port and press RESET.')
+            return False
+    def connect():
+        if hello() or hello():
+            return True
+        for rate in (9600,19200,38400,57600,115200,4800,2400,1200):
+            for parity in 'NEO':
+                if rate==115200 and parity=='N':
+                    continue
+                log(f'Trying {rate} 8{parity}1')
+                try:
+                    port.baudrate=rate
+                    port.parity=parity
+                    if port.write(wake)!=len(wake):
+                        raise IOError('Short wake write')
+                    port.flush()
+                    time.sleep(0.08)
+                finally:
+                    port.parity='N'
+                    port.baudrate=115200
+                if hello():
+                    return True
+        log('Recovery: hold KEY while powering on for 0.5 s. Release when LED lights. Keep USB connected.')
+        return any(hello() for _ in range(40))
+    if not connect():
+        raise TimeoutError('No bootloader ACK. Check the serial port, power and A/B wiring.')
+    log('Bootloader connected at 115200 8N1')
     def send(cmd,index=0,payload=b''):
         status=exchange(port,cmd,index,payload)
         if status:

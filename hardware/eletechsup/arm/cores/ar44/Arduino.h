@@ -76,3 +76,4 @@ public:
 };
 extern RS485Serial Serial;
 #endif
+#define AR44_AUTO_UPLOAD_071 1

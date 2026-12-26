@@ -2,7 +2,7 @@
 // Set the X1 to Y1 pulse duration using Modbus.
 // X1-X4 are active low. The library converts an active input to true. Y1-Y4 energize on
 // HIGH. Disconnect loads for the first test.
-// RS485: 9600 8N1. To replace this sketch, on Boot 0.4 hold KEY during power-up for 0.5 s to enter upload mode.
+// RS485: 9600 8N1. To replace this sketch, use automatic upload. For Boot 0.4 recovery hold KEY at power-up for 0.5 s.
 // Flash stores one shared record. Saving a different example replaces the previous
 // record.
 // Customize: Write 5000 for five seconds. Set defaultMs for unsaved boards. Saved

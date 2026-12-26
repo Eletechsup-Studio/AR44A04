@@ -55,15 +55,46 @@ static int exchange(u32 command, u32 index, const void *data, unsigned n) {
   }
   return -1;
 }
+static int line(unsigned rate, unsigned parity) {
+  DCB d = {0};
+  d.DCBlength = sizeof d;
+  d.BaudRate = rate;
+  d.fBinary = TRUE;
+  d.ByteSize = 8;
+  d.Parity = parity;
+  d.fParity = parity != NOPARITY;
+  d.StopBits = ONESTOPBIT;
+  d.XonChar = 17;
+  d.XoffChar = 19;
+  return SetCommState(port, &d);
+}
+static int connectBoard(void) {
+  const unsigned rates[]={9600,19200,38400,57600,115200,4800,2400,1200};
+  const unsigned modes[]={NOPARITY,EVENPARITY,ODDPARITY};
+  const unsigned char wake[]={0xf9,0x41,0x52,0x34,0x34,0x57,0x41,0x4b,0x45,0x7,0x55,0xaa,0x2c,0x74,0x93,0x2f};
+  puts("Connecting to AR44A04 (one isolated board only)...");
+  for (int i=0;i<2;i++) if (!exchange(1,0,NULL,0)) return 1;
+  for (unsigned i=0;i<8;i++) for (unsigned j=0;j<3;j++) {
+    if (rates[i]==115200 && !j) continue;
+    DWORD count=0;
+    printf("Trying %u 8%c1\n",rates[i],"NEO"[j]);
+    if (!line(rates[i],modes[j])) continue;
+    if (!WriteFile(port,wake,sizeof wake,&count,NULL) || count!=sizeof wake ||
+        !FlushFileBuffers(port)) return 0;
+    Sleep(80);
+    if (!line(115200,NOPARITY)) return 0;
+    if (!exchange(1,0,NULL,0)) return 1;
+  }
+  puts("Recovery: hold KEY while powering on for 0.5 s. Release when LED lights. Keep USB connected.");
+  for (int i=0;i<40;i++) if (!exchange(1,0,NULL,0)) return 1;
+  return 0;
+}
 static int upload(unsigned size) {
-  puts("HELLO: press RESET if needed.");
-  int rc = -1;
-  for (int i = 0; i < 40 && rc == -1; i++)
-    rc = exchange(1, 0, NULL, 0);
-  if (rc) {
-    puts("Handshake failed. Check port, power and A/B wiring.");
+  if (!connectBoard()) {
+    puts("No bootloader ACK. Check the port, power and A/B wiring.");
     return 1;
   }
+  puts("Bootloader connected at 115200 8N1. Uploading firmware...");
   u32 info[] = {size, crc32(image, size)};
   if (exchange(2, 0, info, 8)) {
     puts("BEGIN failed.");
@@ -84,7 +115,7 @@ static int upload(unsigned size) {
     puts("Missing RUN acknowledgement.");
     return 1;
   }
-  puts("RUN acknowledged.");
+  puts("RUN acknowledged. Upload successful.");
   return 0;
 }
 int wmain(int argc, wchar_t **argv) {

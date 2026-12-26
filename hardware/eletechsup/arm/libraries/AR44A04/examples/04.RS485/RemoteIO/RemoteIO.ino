@@ -2,7 +2,7 @@
 // Mirror a remote board's inputs on the local outputs.
 // X1-X4 are active low. The library converts an active input to true. Y1-Y4 energize on
 // HIGH. Disconnect loads for the first test.
-// RS485: 9600 8N1. To replace this sketch, on Boot 0.4 hold KEY during power-up for 0.5 s to enter upload mode.
+// RS485: 9600 8N1. To replace this sketch, use automatic upload. For Boot 0.4 recovery hold KEY at power-up for 0.5 s.
 // Customize: Set nodeId to the remote address. Keep timeoutMs several times longer than
 // pollMs.
 // Save a copy, edit the settings below, then click Verify and Upload. Time values use
